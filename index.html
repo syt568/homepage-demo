@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>孙悦桐 | 个人主页</title>
+  <style>
+    :root {
+      --primary: #1f3a5f;
+      --secondary: #506783;
+      --accent: #8a5a44;
+      --background: #f7f5f0;
+      --card: #ffffff;
+      --border: #ded9ce;
+      --text: #27313d;
+      --muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", serif;
+      background: var(--background);
+      color: var(--text);
+      line-height: 1.8;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 245, 240, 0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-name {
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .lang-toggle {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .lang-toggle:hover {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      padding: 88px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 14px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 19px;
+      color: var(--secondary);
+      margin-bottom: 24px;
+    }
+
+    .intro {
+      max-width: 720px;
+      color: #45515f;
+      font-size: 16px;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .tag {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--secondary);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .section-number {
+      font-family: Georgia, serif;
+      color: var(--accent);
+      font-size: 15px;
+    }
+
+    h2 {
+      font-size: 28px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(31, 58, 95, 0.08);
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: #4b5563;
+      font-size: 15px;
+    }
+
+    .card .meta {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 9px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .timeline-item h3 {
+      font-size: 17px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .timeline-item p {
+      color: #52606d;
+      font-size: 15px;
+    }
+
+    .contact-box {
+      background: var(--primary);
+      color: #f8fafc;
+      border-radius: 14px;
+      padding: 36px;
+    }
+
+    .contact-box h2 {
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .contact-box p {
+      color: #d8e1ec;
+      margin-bottom: 20px;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px;
+    }
+
+    .contact-links a {
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 7px 16px;
+    }
+
+    footer {
+      padding: 32px 0 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    @media (max-width: 768px) {
+      .nav-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        gap: 12px;
+        font-size: 13px;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding: 64px 0 48px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-box {
+        padding: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav class="nav">
+    <div class="nav-inner">
+      <div class="nav-name" data-zh="孙悦桐" data-en="Sun Yuetong">孙悦桐</div>
+
+      <div class="nav-right">
+        <div class="nav-links">
+          <a href="#about" data-zh="关于" data-en="About">关于</a>
+          <a href="#research" data-zh="学术" data-en="Research">学术</a>
+          <a href="#interests" data-zh="生活" data-en="Interests">生活</a>
+          <a href="#contact" data-zh="联系" data-en="Contact">联系</a>
+        </div>
+
+        <button class="lang-toggle" id="langToggle" type="button">English</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container">
+      <div class="eyebrow" data-zh="Personal Homepage · Tax Research" data-en="Personal Homepage · Tax Research">
+        Personal Homepage · Tax Research
+      </div>
+
+      <h1 data-zh="孙悦桐" data-en="Sun Yuetong">孙悦桐</h1>
+
+      <p class="subtitle" data-zh="复旦大学经济学院 · 税务专硕" data-en="Master of Taxation, School of Economics, Fudan University">
+        复旦大学经济学院 · 税务专硕
+      </p>
+
+      <p class="intro" data-zh="关注税收制度、财税政策与企业税务实践，喜欢以严谨的逻辑理解政策背后的经济逻辑。在这里记录课程学习、学术思考与个人成长。" data-en="I am interested in tax systems, fiscal policy, and corporate tax practice. I enjoy understanding the economic logic behind policy through rigorous reasoning. This page records my academic learning, reflections, and personal growth.">
+        关注税收制度、财税政策与企业税务实践，喜欢以严谨的逻辑理解政策背后的经济逻辑。在这里记录课程学习、学术思考与个人成长。
+      </p>
+
+      <div class="tag-list">
+        <span class="tag" data-zh="税务研究" data-en="Tax Research">税务研究</span>
+        <span class="tag" data-zh="财税政策" data-en="Fiscal Policy">财税政策</span>
+        <span class="tag" data-zh="案例分析" data-en="Case Analysis">案例分析</span>
+        <span class="tag" data-zh="学术写作" data-en="Academic Writing">学术写作</span>
+        <span class="tag" data-zh="持续学习中" data-en="Always Learning">持续学习中</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <span class="section-number">01</span>
+          <h2 data-zh="关于我" data-en="About Me">关于我</h2>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3 data-zh="教育背景" data-en="Education">教育背景</h3>
+            <p data-zh="复旦大学经济学院税务专硕，专注于税收理论、税制改革、税务风险管理与企业税务实务等方向。" data-en="I am pursuing a Master of Taxation at the School of Economics, Fudan University, with a focus on tax theory, tax reform, tax risk management, and corporate tax practice.">
+              复旦大学经济学院税务专硕，专注于税收理论、税制改革、税务风险管理与企业税务实务等方向。
+            </p>
+            <div class="meta">Economics · Taxation · Graduate Study</div>
+          </article>
+
+          <article class="card">
+            <h3 data-zh="学习风格" data-en="Learning Style">学习风格</h3>
+            <p data-zh="比较重视概念框架、政策依据与案例证据，习惯从问题出发梳理逻辑，也愿意在不断修订和反馈中完善分析。" data-en="I value conceptual frameworks, policy evidence, and case-based reasoning. I usually start from a question, organize the logic, and improve my analysis through repeated revision and feedback.">
+              比较重视概念框架、政策依据与案例证据，习惯从问题出发梳理逻辑，也愿意在不断修订和反馈中完善分析。
+            </p>
+            <div class="meta">Critical Thinking · Structured Writing</div>
+          </article>
+
+          <article class="card">
+            <h3 data-zh="专业兴趣" data-en="Research Interests">专业兴趣</h3>
+            <p data-zh="对税收制度设计、跨境税务、企业重组与税务筹划等内容保持兴趣，也关注财税政策变化及其对企业行为的影响。" data-en="I am interested in tax system design, cross-border taxation, corporate restructuring, and tax planning. I also follow how fiscal and tax policy changes affect corporate behavior.">
+              对税收制度设计、跨境税务、企业重组与税务筹划等内容保持兴趣，也关注财税政策变化及其对企业行为的影响。
+            </p>
+            <div class="meta">Tax Policy · Cross-border Tax · Business Tax</div>
+          </article>
+
+          <article class="card">
+            <h3 data-zh="性格关键词" data-en="Personality">性格关键词</h3>
+            <p data-zh="耐心、细致、有责任感，喜欢有条理地推进任务；遇到复杂问题时愿意拆解步骤，也重视团队沟通与协作。" data-en="I am patient, detail-oriented, and responsible. I prefer to proceed systematically, break complex problems into manageable steps, and value communication and teamwork.">
+              耐心、细致、有责任感，喜欢有条理地推进任务；遇到复杂问题时愿意拆解步骤，也重视团队沟通与协作。
+            </p>
+            <div class="meta">Patient · Rigorous · Collaborative</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <div class="container">
+        <div class="section-title">
+          <span class="section-number">02</span>
+          <h2 data-zh="学术与实践" data-en="Academics & Practice">学术与实践</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3 data-zh="课程学习与研究训练" data-en="Coursework and Research Training">课程学习与研究训练</h3>
+            <p data-zh="持续学习中国税制、国际税收、税务案例分析、计量方法等课程，并尝试将政策规则、计算过程与现实案例结合起来。" data-en="I continue to study Chinese taxation, international taxation, tax case analysis, and econometric methods, while connecting policy rules, calculations, and real-world cases.">
+              持续学习中国税制、国际税收、税务案例分析、计量方法等课程，并尝试将政策规则、计算过程与现实案例结合起来。
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3 data-zh="财税实践经历" data-en="Professional Experience">财税实践经历</h3>
+            <p data-zh="曾参与税务相关实习与项目实践，接触税务资料整理、案例分析和政策梳理等工作，对税务服务的专业性与严谨性有更具体的理解。" data-en="I have participated in tax-related internships and projects, including document organization, case analysis, and policy review. These experiences have strengthened my understanding of professionalism and rigor in tax services.">
+              曾参与税务相关实习与项目实践，接触税务资料整理、案例分析和政策梳理等工作，对税务服务的专业性与严谨性有更具体的理解。
+            </p>
+          </div>
+
+          <div class="timeline-item">
+            <h3 data-zh="未来方向" data-en="Future Direction">未来方向</h3>
+            <p data-zh="希望在税务专业领域持续积累，将理论学习与企业真实业务场景结合，逐步形成扎实的专业分析能力。" data-en="I hope to keep building expertise in taxation, connect theoretical learning with real business scenarios, and develop solid analytical skills.">
+              希望在税务专业领域持续积累，将理论学习与企业真实业务场景结合，逐步形成扎实的专业分析能力。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="container">
+        <div class="section-title">
+          <span class="section-number">03</span>
+          <h2 data-zh="学习之外" data-en="Beyond Study">学习之外</h2>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <h3 data-zh="羽毛球" data-en="Badminton">羽毛球</h3>
+            <p data-zh="喜欢在球场上保持专注和节奏，也享受运动带来的放松感。对我而言，羽毛球既是锻炼，也是重新整理状态的方式。" data-en="I enjoy staying focused and maintaining rhythm on the court. Badminton is not only exercise, but also a way to reset and regain balance.">
+              喜欢在球场上保持专注和节奏，也享受运动带来的放松感。对我而言，羽毛球既是锻炼，也是重新整理状态的方式。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 data-zh="听播客" data-en="Podcasts">听播客</h3>
+            <p data-zh="喜欢通过播客了解不同领域的观点与故事，尤其关注社会、经济、职业发展和人物访谈类内容。" data-en="I enjoy podcasts that introduce ideas and stories from different fields, especially society, economics, career development, and interviews.">
+              喜欢通过播客了解不同领域的观点与故事，尤其关注社会、经济、职业发展和人物访谈类内容。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 data-zh="K-pop" data-en="K-pop">K-pop</h3>
+            <p data-zh="喜欢 K-pop 音乐与舞台表演，也会关注作品中的视觉设计、叙事表达和粉丝文化。" data-en="I enjoy K-pop music and stage performances. I am also interested in visual design, storytelling, and fan culture.">
+              喜欢 K-pop 音乐与舞台表演，也会关注作品中的视觉设计、叙事表达和粉丝文化。
+            </p>
+          </article>
+
+          <article class="card">
+            <h3 data-zh="日常状态" data-en="Daily Life">日常状态</h3>
+            <p data-zh="在认真完成学业与求职准备的同时，也希望保持运动、阅读和观察生活的习惯。" data-en="While focusing on study and career preparation, I also want to maintain exercise, reading, and the habit of observing daily life.">
+              在认真完成学业与求职准备的同时，也希望保持运动、阅读和观察生活的习惯。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <h2 data-zh="欢迎交流" data-en="Get in Touch">欢迎交流</h2>
+          <p data-zh="如果你对税务研究、课程项目或个人主页建设感兴趣，欢迎与我联系。" data-en="If you are interested in tax research, academic projects, or personal homepage development, feel free to contact me.">
+            如果你对税务研究、课程项目或个人主页建设感兴趣，欢迎与我联系。
+          </p>
+
+          <div class="contact-links">
+            <!-- 后续替换为你的真实邮箱、GitHub 或其他链接 -->
+            <a href="mailto:your-email@example.com" data-zh="邮箱" data-en="Email">邮箱</a>
+            <a href="https://github.com/syt568" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="#" data-zh="简历" data-en="Resume">简历</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span data-zh="© 2026 孙悦桐 · 复旦大学经济学院税务专硕" data-en="© 2026 Sun Yuetong · Master of Taxation, Fudan University">
+      © 2026 孙悦桐 · 复旦大学经济学院税务专硕
+    </span>
+  </footer>
+
+  <script>
+    const toggleBtn = document.getElementById("langToggle");
+    const elements = document.querySelectorAll("[data-zh][data-en]");
+
+    function setLanguage(lang) {
+      elements.forEach((el) => {
+        const text = lang === "zh" ? el.dataset.zh : el.dataset.en;
+        el.textContent = text;
+      });
+
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      toggleBtn.textContent = lang === "zh" ? "English" : "中文";
+
+      try {
+        localStorage.setItem("preferredLanguage", lang);
+      } catch (e) {}
+    }
+
+    toggleBtn.addEventListener("click", () => {
+      const current = document.documentElement.lang === "zh-CN" ? "zh" : "en";
+      setLanguage(current === "zh" ? "en" : "zh");
+    });
+
+    let savedLanguage = "zh";
+    try {
+      savedLanguage = localStorage.getItem("preferredLanguage") || "zh";
+    } catch (e) {}
+
+    setLanguage(savedLanguage);
+  </script>
+</body>
+</html>
